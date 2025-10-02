@@ -1,0 +1,6 @@
+flask-sqlalchemy
+sympy
+numpy
+flask
+python-dotenv
+openai

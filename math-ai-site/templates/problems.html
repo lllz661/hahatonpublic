@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="title">📝 Генерация задач</h2>
+
+<div class="task-container">
+  <button onclick="generateTask()" class="btn">✨ Сгенерировать задачу</button>
+  <div id="result" class="card"></div>
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+<script>
+function generateTask() {
+  const btn = document.querySelector(".btn");
+  btn.disabled = true;
+  btn.innerText = "⏳ Генерация...";
+
+  fetch("/api/generate", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ prompt: "Сгенерируй задачу по математике и в скобках ответ,но не показывай решение к ней" })
+  })
+  .then(res => res.json())
+  .then(data => {
+    document.getElementById("result").innerHTML = data.text;
+    renderMathInElement(document.body); // перерендер формулы KaTeX
+  })
+  .finally(() => {
+    btn.disabled = false;
+    btn.innerText = "✨ Сгенерировать задачу";
+  });
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+        onload="renderMathInElement(document.body);"></script>
+
+<style>
+  .title {
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+    text-align: center;
+    color: #333;
+  }
+
+  .task-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .btn {
+    background: linear-gradient(45deg, #4facfe, #00f2fe);
+    border: none;
+    padding: 12px 24px;
+    font-size: 16px;
+    font-weight: bold;
+    color: white;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+  }
+
+  .btn:disabled {
+    background: #bbb;
+    cursor: not-allowed;
+  }
+
+  .card {
+    width: 80%;
+    max-width: 600px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    padding: 20px;
+    font-size: 1.1rem;
+    color: #222;
+    line-height: 1.5;
+    animation: fadeIn 0.3s ease-in-out;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+
+{% endblock %}

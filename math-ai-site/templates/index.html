@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <h1>Добро пожаловать в <span>Math AI</span></h1>
+  <p>Учись математике, решай задачи и общайся с умным ИИ-репетитором.</p>
+  <a href="/tutor" class="btn">Попробовать чат-репетитор</a>
+</section>
+
+<section class="cards">
+  <a href="/theory" class="card-link">
+    <div class="card">
+      <h3>Теория</h3>
+      <p>Изучай краткие конспекты и формулы по алгебре, геометрии и другим разделам.</p>
+    </div>
+  </a>
+
+  <a href="/problems" class="card-link">
+    <div class="card">
+      <h3>Задачи</h3>
+      <p>Генерируй уникальные задачи и сразу получай пошаговое решение.</p>
+    </div>
+  </a>
+
+  <a href="/tutor" class="card-link">
+    <div class="card">
+      <h3>Репетитор</h3>
+      <p>Общайся с ИИ, задавай вопросы и получай объяснения.</p>
+    </div>
+  </a>
+</section>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+        onload="renderMathInElement(document.body);"></script>
+{% endblock %}

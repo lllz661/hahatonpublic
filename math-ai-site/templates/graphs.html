@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h2>Построение графиков</h2>
+  <label for="function-input">Введите функцию (например: sin(x), x^2, log(x)):</label>
+  <input type="text" id="function-input" placeholder="sin(x), cos(x)">
+  <button id="plot-btn" type="button" class="btn">Построить</button>
+</section>
+
+<section class="card" style="height:500px;">
+  <canvas id="graph"></canvas>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="{{ url_for('static', filename='charts.js') }}"></script>
+{% endblock %}
